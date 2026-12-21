@@ -8,10 +8,19 @@ Phần mềm giám sát hệ thống chiếu sáng đường phố **từ xa qua
 | Mục | Nội dung |
 |---|---|
 | 🗺️ **Bản đồ** (trang mở đầu) | Nền CAD và toàn bộ dữ liệu của **LIGHTING-GIS** (Q1, Q3, Bình Thạnh, Phú Nhuận): 874 tủ, 16.200 trụ, 15.382 đoạn cáp ngầm/nổi, ranh phường, sông, tên đường. Xem 2D kiểu CAD hoặc 3D, nền tối/sáng, lọc theo quận, tìm tủ/trụ/địa chỉ. Dòng điện chạy trong cáp, đèn sáng/tắt theo số đo, đoạn nghi đứt nhấp nháy đỏ, ghim 📍 sự cố. |
+| 🖥️ **Giám sát** | Màn hình kiểu Smart City Platform (smarthcm.city): thanh 3 cảnh báo mới nhất, danh sách tủ quanh ghim (1/2/5 km), bản đồ tủ trên nền CAD (màu theo trạng thái, quầng vàng khi đang sáng), bảng điều khiển tủ mở được nhiều tủ cùng lúc với các tab Điều khiển · Ngưỡng · Đo lường · Điện áp · Dòng điện · kWh · Đèn · Thông tin · Cảnh báo. Mã lỗi PLC (1–7) và đồng hồ (1–17) đánh số như SCP. Khối **Sự cố từ smarthcm.city**: tồn chưa sửa theo quận, mới 24h/1022, nghi trùng, tin báo cáo Zalo, Excel, đưa sự cố vào Cảnh báo để giao tổ. |
 | 📟 **SCADA** | Lưới trạng thái 874 tủ theo quận; chọn tủ để xem sơ đồ một sợi: CB tổng, K1/K2, dòng 3 pha so với dòng chuẩn tính từ danh mục đèn GIS, dãy trụ theo từng tuyến. |
 | 🎛️ **Điều khiển** | Danh sách tủ, điều khiển hàng loạt; từng tủ có Đo lường, Sơ đồ tủ 3D, Vào/Ra, Điện năng, Lịch, Nhật ký. |
 | 🚨 **Cảnh báo** | Một danh sách sự cố chung cho cả bản đồ, SCADA và tủ: vị trí ước tính, giao tổ, Zalo, báo cáo ngày, Excel. |
 | ⚙️ **Cài đặt** | Kết nối MQTT, PIN điều khiển, tổ đội, danh sách tủ, giả lập sự cố (Demo). |
+
+## Lấy sự cố từ smarthcm.city
+smarthcm.city không cho trang khác gọi API (cần phiên đăng nhập), nên app dùng **dấu trang (bookmarklet)**:
+1. Trang 🖥️ Giám sát → khối *Sự cố từ smarthcm.city* → kéo nút **⭐ Lấy sự cố SCP** lên thanh dấu trang (điện thoại: *Chép mã dấu trang*, tạo dấu trang mới, dán vào ô địa chỉ).
+2. Mở smarthcm.city, đăng nhập như thường.
+3. Bấm dấu trang: nó gọi `Incident.asmx/ListIncidentV1` (Q1, Q3, Bình Thạnh, Phú Nhuận) trong phiên của bạn và gửi danh sách sang tab CSCC. Mật khẩu không đi qua CSCC.
+
+Dự phòng: *Dán JSON từ API* (kết quả `{"d":[…]}`). Dữ liệu SCP lưu trên máy. Server smarthcm dùng khoảng thời gian đang chọn trên trang Sự cố.
 
 ## Ước tính vị trí đứt cáp
 App dựng cây cáp của từng tủ từ dữ liệu GIS (trụ → trụ cha → tủ) và tính dòng chuẩn của từng trụ từ công suất, loại đèn (LED/HPS…). Khi dòng tổng của tủ giảm, app tìm trụ mà **toàn bộ nhánh phía sau** có dòng bằng lượng bị mất → nghi đứt cáp giữa trụ đó và trụ trước, kèm tên đường và số mét theo cáp từ tủ. Giảm 1–2 bóng → nghi hỏng bóng lẻ. Chỉ cần tủ đo dòng tổng, không cần đo từng tuyến. Hệ số hiệu chỉnh tự học khi tủ chạy bình thường.
