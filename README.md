@@ -47,8 +47,8 @@ App đọc `pack.gz` và `base.gz` của repo **LIGHTING-GIS**: ưu tiên `../LI
 | Mũi tên · + / − (sau khi bấm vào bản đồ) | Di chuyển · phóng |
 | Chạm / bấm | Chọn tủ, trụ · nhấp đúp để phóng tới |
 
-## Nối Claude với AutoCAD
-Thư mục [`cad/`](cad/README.md): bộ cài riêng cho máy Windows, để ra lệnh cho Claude đọc và vẽ trong bản vẽ đang mở.
+## Bóc tách khối lượng từ AutoCAD
+Thư mục [`cad/`](cad/README.md): bộ cài riêng cho máy Windows, để Claude đọc bản vẽ kỹ sư đã vẽ, bóc tách khối lượng và xuất Excel đối chiếu (chỉ đọc, không sửa bản vẽ).
 
 ## Bật GitHub Pages (làm 1 lần)
 Settings → Pages → Source: **Deploy from a branch** → Branch **main**, thư mục **/ (root)** → Save.

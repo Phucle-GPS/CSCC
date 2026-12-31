@@ -1,6 +1,6 @@
 """Kiểm thử không cần Windows/AutoCAD: một luồng Python đóng vai worker LISP theo đúng giao thức tệp.
 
-    uv run --project <thư mục engine đã giải nén> --with pytest pytest cad/test_cscc_cad.py
+    uv run --project <thư mục engine đã giải nén> --with pytest --with openpyxl pytest cad
 """
 
 import asyncio

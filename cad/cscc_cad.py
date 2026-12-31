@@ -1,7 +1,8 @@
 """CSCC-CAD: nối Claude với AutoCAD, dùng cá nhân.
 
 Engine là dự án mã nguồn mở autocad-mcp (MIT, puran-water), giữ nguyên trong thư mục engine.
-Tệp này thêm: tự khởi động worker LISP trong bản vẽ đang mở, đăng ký với Claude Desktop, gỡ kẹt.
+Tệp này thêm: chế độ chỉ đọc (kỹ sư vẽ, Claude chỉ phân tích), bóc tách khối lượng (boc_tach.py),
+tự khởi động worker LISP trong bản vẽ đang mở, đăng ký với Claude Desktop, gỡ kẹt.
 
     python cscc_cad.py            chạy MCP server (Claude tự gọi)
     python cscc_cad.py install    đăng ký với Claude Desktop
@@ -166,10 +167,65 @@ def install_hook():
     FileIPCBackend._worker_ready = worker_ready
 
 
+# --- Chỉ đọc: kỹ sư vẽ, Claude phân tích -------------------------------------
+
+READ_COMMANDS = {
+    "ping", "drawing-info", "drawing-get-variables", "entity-list", "entity-count", "entity-get",
+    "layer-list", "block-list", "block-get-attributes", "zoom-extents", "zoom-window",
+}
+READ_ONLY = "CHI_DOC: bản vẽ do kỹ sư vẽ; Claude chỉ đọc, phân tích và bóc tách khối lượng, không vẽ, sửa hay lưu."
+INSTRUCTIONS = (
+    "Bản vẽ do kỹ sư vẽ. Bạn chỉ đọc, phân tích và bóc tách khối lượng từ bản vẽ đang mở; mọi lệnh tạo, vẽ, "
+    "sửa, lưu, in và execute_lisp đều bị khoá. Muốn cộng số liệu hoặc xuất file đối chiếu thì dùng "
+    "boc_tach_khoi_luong, không tự cộng tay. Nếu bản vẽ cần sửa, hãy nói kỹ sư sửa gì, ở đâu."
+)
+
+
+def lock_read_only():
+    """Mọi lệnh tới AutoCAD đều đi qua _dispatch_unlocked, nên khoá ở đó là đủ cho mọi công cụ."""
+    import boc_tach
+    from autocad_mcp import native_job, native_save
+    from autocad_mcp.backends.base import CommandResult
+    from autocad_mcp.backends.file_ipc import FileIPCBackend
+
+    dispatch = FileIPCBackend._dispatch_unlocked
+
+    async def read_only_dispatch(self, command, params, timeout=None):
+        if command not in READ_COMMANDS and not boc_tach.is_own_script(command, params):
+            raise RuntimeError(READ_ONLY)
+        return await dispatch(self, command, params, timeout)
+
+    async def no_save(*args, **kwargs):  # chặn sớm: các bước lưu ghi tệp trung gian trước khi gửi lệnh
+        return CommandResult(ok=False, error=READ_ONLY)
+
+    async def no_job(data):
+        raise RuntimeError(READ_ONLY)
+
+    FileIPCBackend._dispatch_unlocked = read_only_dispatch
+    FileIPCBackend.worker_transition = no_save
+    native_save.save_current = no_save
+    native_job.manage = no_job
+
+
+def build_server():
+    import boc_tach
+    from autocad_mcp.server import mcp
+    from mcp.types import ToolAnnotations
+
+    install_hook()
+    lock_read_only()
+    mcp._mcp_server.instructions = INSTRUCTIONS
+    mcp.remove_tool("pid")  # sơ đồ đường ống, không dùng cho chiếu sáng
+    # readOnlyHint=False vì công cụ ghi file Excel; bản vẽ không bị đụng tới.
+    mcp.add_tool(boc_tach.boc_tach_khoi_luong, structured_output=False,
+                 annotations=ToolAnnotations(title="Bóc tách khối lượng, xuất file đối chiếu",
+                                             readOnlyHint=False, destructiveHint=False))
+
+
 def serve():
     from autocad_mcp.server import main
 
-    install_hook()
+    build_server()
     main()
 
 
@@ -278,7 +334,7 @@ def unlock():
         archive.mkdir()
         for file in stuck:
             file.replace(archive / file.name)
-    print(f"Đã gỡ kẹt ({len(stuck)} tệp, cất ở {archive}). Mở lại bản vẽ và kiểm tra lệnh cuối đã vẽ chưa.")
+    print(f"Đã gỡ kẹt ({len(stuck)} tệp, cất ở {archive}). Mở lại bản vẽ và thử lại.")
 
 
 def main():

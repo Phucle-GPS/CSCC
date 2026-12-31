@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-title CSCC-CAD - Noi Claude voi AutoCAD
+title CSCC-CAD - Boc tach khoi luong AutoCAD
 chcp 65001 >nul
 set "PYTHONUTF8=1"
 
@@ -48,7 +48,7 @@ goto menu
 
 :install
 if not exist "%HERE%%ENGINE_ZIP%" goto notextracted
-if not exist "%HERE%cscc_cad.py" goto notextracted
+for %%F in (cscc_cad.py boc_tach.py boc_tach.lsp) do if not exist "%HERE%%%F" goto notextracted
 echo.
 echo Hay thoat han Claude truoc (chuot phai bieu tuong o khay dong ho, chon Quit).
 if "%~1"=="" pause
@@ -81,9 +81,15 @@ if not exist "%ROOT%\engine" mkdir "%ROOT%\engine"
 if not "%errorlevel%"=="0" goto failed
 copy /y "%HERE%cscc_cad.py" "%ROOT%\cscc_cad.py" >nul
 if not "%errorlevel%"=="0" goto failed
+copy /y "%HERE%boc_tach.py" "%ROOT%\boc_tach.py" >nul
+if not "%errorlevel%"=="0" goto failed
+copy /y "%HERE%boc_tach.lsp" "%ROOT%\boc_tach.lsp" >nul
+if not "%errorlevel%"=="0" goto failed
 
 echo [3/4] Cai Python va thu vien (lan dau mat vai phut)...
 "%ROOT%\uv.exe" sync --frozen --no-dev --python 3.12 --project "%ROOT%\engine"
+if not "%errorlevel%"=="0" goto failed
+"%ROOT%\uv.exe" pip install --python "%PY%" openpyxl==3.1.5 et-xmlfile==2.0.0
 if not "%errorlevel%"=="0" goto failed
 
 echo [4/4] Dang ky voi Claude...
