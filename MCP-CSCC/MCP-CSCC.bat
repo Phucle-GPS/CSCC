@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-title CSCC-CAD - Boc tach khoi luong AutoCAD
+title MCP-CSCC - Boc tach khoi luong AutoCAD
 chcp 65001 >nul
 set "PYTHONUTF8=1"
 
@@ -26,7 +26,7 @@ if not "%~1"=="" echo Tham so khong dung: %~1& exit /b 2
 
 :menu
 echo.
-echo ===== CSCC-CAD =====
+echo ===== MCP-CSCC =====
 echo  1. Cai dat / cap nhat
 echo  2. Kiem tra ket noi
 echo  3. Go ket (khi Claude bao RECONCILE_REQUIRED)

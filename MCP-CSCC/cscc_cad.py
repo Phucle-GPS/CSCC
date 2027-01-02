@@ -1,4 +1,4 @@
-"""CSCC-CAD: nối Claude với AutoCAD, dùng cá nhân.
+"""MCP-CSCC: nối Claude với AutoCAD, dùng cá nhân.
 
 Engine là dự án mã nguồn mở autocad-mcp (MIT, puran-water), giữ nguyên trong thư mục engine.
 Tệp này thêm: chế độ chỉ đọc (kỹ sư vẽ, Claude chỉ phân tích), bóc tách khối lượng (boc_tach.py),

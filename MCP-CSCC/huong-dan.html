@@ -1,0 +1,77 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Hướng dẫn cài đặt MCP-CSCC</title>
+<style>
+@page{size:A4;margin:16mm 17mm}
+body{font:11pt/1.5 "Noto Sans","DejaVu Sans",Arial,sans-serif;color:#1c2530;margin:0}
+h1{font-size:21pt;margin:0;color:#1f4e78}.sub{color:#56616d;margin:2px 0 14px}
+h2{font-size:14pt;color:#1f4e78;border-bottom:2px solid #1f4e78;padding-bottom:3px;margin:20px 0 8px;break-after:avoid}
+ol,ul{margin:6px 0;padding-left:22px}li{margin:4px 0}li,tr,pre,.box{break-inside:avoid}
+code{font-family:"DejaVu Sans Mono",Consolas,monospace;font-size:9.5pt;background:#eef2f6;padding:1px 4px;border-radius:3px}
+pre{font:9.5pt/1.45 "DejaVu Sans Mono",Consolas,monospace;background:#16202b;color:#e8eef4;padding:10px 14px;border-radius:5px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:10pt;margin:8px 0}td,th{border:1px solid #b9c4cf;padding:5px 8px;text-align:left;vertical-align:top}th{background:#1f4e78;color:#fff}
+.box{background:#fff6dd;border:1px solid #e3c15a;border-radius:5px;padding:8px 12px;margin:10px 0}
+</style>
+<h1>Hướng dẫn cài đặt MCP-CSCC</h1>
+<p class="sub">Claude đọc bản vẽ AutoCAD kỹ sư đã vẽ, bóc tách khối lượng, tự cộng và xuất Excel đối chiếu. Chỉ đọc, không vẽ, không sửa bản vẽ.</p>
+
+<h2>1. Chuẩn bị</h2>
+<ul>
+<li>Máy Windows 10 hoặc 11, loại 64-bit, có Internet trong lần cài đầu.</li>
+<li><b>AutoCAD bản đầy đủ</b>, từ 2021 trở lên. AutoCAD LT không tự kết nối được.</li>
+<li><b>Claude Desktop</b> đã đăng nhập. Không dùng được từ điện thoại.</li>
+<li>Nếu đã cài bộ RDSIC: gỡ kết nối AutoCAD của bộ đó trước.</li>
+</ul>
+
+<h2>2. Cài đặt</h2>
+<ol>
+<li>Chuột phải <code>MCP-CSCC.zip</code> → <b>Extract All</b> (Giải nén tất cả). Không chạy trực tiếp bên trong file zip.</li>
+<li><b>Thoát hẳn Claude</b>: chuột phải biểu tượng Claude ở khay đồng hồ → <b>Quit</b>. Chỉ bấm dấu X là chưa thoát.</li>
+<li>Mở thư mục <code>MCP-CSCC</code> vừa giải nén, nhấp đúp <code>MCP-CSCC.bat</code>. Nếu Windows cảnh báo, chọn <b>More info → Run anyway</b> (file không có chữ ký số).</li>
+<li>Cửa sổ đen hiện menu. Gõ <b>1</b> rồi Enter, sau đó bấm một phím bất kỳ khi được hỏi.
+<pre>===== MCP-CSCC =====
+ 1. Cai dat / cap nhat
+ 2. Kiem tra ket noi
+ 3. Go ket (khi Claude bao RECONCILE_REQUIRED)
+ 4. Go cai dat
+ 0. Thoat
+Chon so roi Enter: 1</pre></li>
+<li>Chờ chạy hết bốn bước [1/4] đến [4/4]. Lần đầu mất vài phút. Thấy dòng <b>“Xong.”</b> là được.</li>
+<li>Gõ <b>0</b> để thoát, rồi mở lại Claude.</li>
+</ol>
+
+<h2>3. Kiểm tra lần đầu</h2>
+<ol>
+<li>Mở AutoCAD và một <b>bản sao</b> bản vẽ, đã lưu thành file <code>.dwg</code>.</li>
+<li>Chạy <code>MCP-CSCC.bat</code>, chọn <b>2</b>. Kết quả đúng là “Claude: đã đăng ký” và “AutoCAD: sẵn sàng”.</li>
+<li>Trong Claude, hỏi: <i>“Liệt kê các layer trong bản vẽ đang mở”</i>. Khi Claude xin phép dùng công cụ, bấm cho phép.</li>
+<li>Hỏi tiếp: <i>“Bóc tách khối lượng bản vẽ này”</i>. Đếm tay vài hạng mục để so trước khi dùng cho công việc.</li>
+</ol>
+
+<h2>4. Dùng hằng ngày</h2>
+<ul>
+<li><b>Bóc tách:</b> <i>“Bóc tách khối lượng bản vẽ này, xuất file đối chiếu”</i>.</li>
+<li><b>So dự toán:</b> <i>“So với dự toán: đèn LED 100W 25 bộ, cáp ngầm 1250 m”</i>, hoặc gửi file dự toán vào khung chat.</li>
+<li><b>File Excel</b> nằm cạnh bản vẽ, tên có chữ <code>-khoi-luong-</code> kèm ngày giờ. Nhập số dự toán vào cột vàng, Excel tự tính chênh lệch.</li>
+<li><b>Muốn vẽ tay:</b> bấm <b>Esc</b> trong AutoCAD. Lần hỏi sau Claude tự nối lại.</li>
+<li><b>Đổi bản vẽ:</b> bấm Esc ở bản vẽ cũ trước, rồi mở bản vẽ mới. Claude không tự chuyển theo tab.</li>
+</ul>
+<div class="box"><b>Khi đọc số liệu:</b> đối tượng nghi vẽ trùng vẫn được cộng và nêu ở trang Cảnh báo. Mọi đường trên cùng layer đều được cộng, nên cáp cần ở layer riêng. Chiều dài chưa gồm độ võng, đầu cáp, hao hụt. Chỉ tính không gian Model.</div>
+
+<h2>5. Khi có lỗi</h2>
+<table><tr><th style="width:38%">Hiện tượng</th><th>Cách xử lý</th></tr>
+<tr><td>“CHUA XONG” khi cài</td><td>Kiểm tra Internet và đã giải nén đủ file, rồi chọn 1 lại. Vẫn lỗi thì chụp màn hình cửa sổ đen.</td></tr>
+<tr><td>Claude không thấy AutoCAD</td><td>Thoát hẳn Claude rồi mở lại; mở sẵn bản vẽ .dwg; chọn <b>2</b> để kiểm tra.</td></tr>
+<tr><td>Báo bản vẽ chưa lưu</td><td>Bấm Ctrl+S lưu thành .dwg rồi hỏi lại.</td></tr>
+<tr><td>Không điều khiển được qua COM</td><td>Không chạy AutoCAD bằng quyền Administrator; đóng hộp thoại đang mở; chỉ mở một AutoCAD.</td></tr>
+<tr><td><code>RECONCILE_REQUIRED</code></td><td>Lưu bản vẽ, tắt AutoCAD, chọn <b>3</b>, rồi mở lại.</td></tr>
+<tr><td>Claude hỏi đơn vị bản vẽ</td><td>Trả lời 1 đơn vị vẽ là mm, cm hay m. Bản vẽ tọa độ VN-2000 thường là m.</td></tr>
+<tr><td>Lỗi với tên có dấu</td><td>Lưu bản vẽ vào đường dẫn không dấu, ví dụ <code>D:\BanVe\</code>.</td></tr></table>
+
+<h2>6. Cập nhật và gỡ cài đặt</h2>
+<ul>
+<li><b>Cập nhật:</b> giải nén bản mới, thoát Claude, chọn <b>1</b>. Cài đè lên bản cũ được.</li>
+<li><b>Gỡ:</b> thoát Claude, chọn <b>4</b>, gõ <code>XOA</code>. Bản vẽ và các file Excel không bị xóa.</li>
+<li>Chương trình nằm ở <code>C:\CSCC-CAD</code>; trong Claude, kết nối có tên <code>cscc-autocad</code>.</li>
+<li>Nên giữ lại <code>MCP-CSCC.zip</code> để cài máy khác.</li>
+</ul>
+<p class="sub">Dùng engine mã nguồn mở autocad-mcp (puran-water), giấy phép MIT, kèm trong file autocad-mcp-d8d537d.zip.</p>
+</html>

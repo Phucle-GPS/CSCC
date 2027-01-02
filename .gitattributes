@@ -1,2 +1,2 @@
-cad/*.bat text eol=crlf
+MCP-CSCC/*.bat text eol=crlf
 *.zip binary

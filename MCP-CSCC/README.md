@@ -1,4 +1,4 @@
-# CSCC-CAD – Bóc tách khối lượng từ AutoCAD bằng Claude (dùng cá nhân)
+# MCP-CSCC – Bóc tách khối lượng từ AutoCAD bằng Claude (dùng cá nhân)
 
 **Kỹ sư vẽ, Claude chỉ đọc**: phân tích bản vẽ AutoCAD đang mở, bóc tách khối lượng, tự cộng và xuất Excel đối chiếu. Mọi lệnh tạo, vẽ, sửa, lưu đều bị khoá. Chạy trên máy bạn, không thu thập dữ liệu; nội dung bản vẽ mà Claude đọc được gửi tới Claude như mọi cuộc trò chuyện khác.
 
@@ -9,7 +9,7 @@
 ## Cài
 1. **Giải nén** cả file zip ra một thư mục.
 2. Thoát hẳn Claude (chuột phải biểu tượng ở khay đồng hồ → Quit). Nếu đang dùng bộ cài RDSIC, gỡ kết nối AutoCAD của nó trước.
-3. Chạy `CSCC-CAD.bat`, chọn **1**. Windows có thể cảnh báo vì file không có chữ ký số.
+3. Chạy `MCP-CSCC.bat`, chọn **1**. Windows có thể cảnh báo vì file không có chữ ký số.
 4. Mở lại Claude.
 
 ## Dùng
@@ -36,7 +36,7 @@ Lưu cạnh bản vẽ, tên `<bản vẽ>-khoi-luong-<ngày giờ>.xlsx`:
 ## Khi có lỗi
 | Hiện tượng | Cách xử lý |
 |---|---|
-| Không rõ hỏng chỗ nào | `CSCC-CAD.bat` → **2. Kiểm tra** |
+| Không rõ hỏng chỗ nào | `MCP-CSCC.bat` → **2. Kiểm tra** |
 | `RECONCILE_REQUIRED` | Lệnh đọc bị ngắt giữa chừng. Lưu, tắt AutoCAD → **3. Gỡ kẹt**, mở lại bản vẽ |
 | Không điều khiển được qua COM | Đừng chạy AutoCAD bằng quyền Administrator; đóng hộp thoại đang mở |
 | Lỗi với tên thư mục hoặc tên bản vẽ có dấu | Thử lưu vào đường dẫn không dấu, vd `D:\BanVe\` |
